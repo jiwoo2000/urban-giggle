@@ -1,0 +1,408 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.app{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.header{text-align:center;padding:1.2rem 0 1rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.5rem}
+.header h1{font-size:20px;font-weight:500}
+.header p{font-size:13px;color:var(--color-text-secondary);margin-top:5px}
+.tab-bar{display:flex;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);overflow:hidden;margin-bottom:1.5rem}
+.tab{flex:1;padding:9px 0;font-size:13px;font-weight:500;text-align:center;cursor:pointer;background:var(--color-background-secondary);color:var(--color-text-secondary);border:none;border-right:0.5px solid var(--color-border-tertiary);transition:background 0.15s}
+.tab:last-child{border-right:none}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary)}
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.sec-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:13px;color:var(--color-text-secondary)}
+.field input,.field textarea,.field select{font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;outline:none;resize:none;width:100%;transition:border-color 0.15s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--color-border-primary)}
+.stars{display:flex;gap:4px;margin-top:4px}
+.star{font-size:22px;cursor:pointer;color:var(--color-border-secondary);transition:color 0.1s;line-height:1;user-select:none}
+.star.on{color:#E9A800}
+.star-label{font-size:13px;color:var(--color-text-secondary);margin-left:8px;align-self:center}
+.quote-wrap{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.q-num{font-size:12px;color:var(--color-text-tertiary);width:18px;padding-top:9px;flex-shrink:0;text-align:right}
+.quote-ta{flex:1;font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-left:2px solid #5DCAA5;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:8px 10px;resize:none;outline:none;width:100%}
+.quote-ta:focus{border-color:var(--color-border-primary);border-left-color:#1D9E75}
+.qst-wrap{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.qst-icon{font-size:13px;font-weight:500;color:#7F77DD;width:18px;padding-top:9px;flex-shrink:0;text-align:center}
+.qst-ta{flex:1;font-family:var(--font-sans);font-size:13px;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;resize:none;outline:none;width:100%}
+.qst-ta:focus{border-color:var(--color-border-primary)}
+.add-btn{font-size:13px;color:var(--color-text-secondary);background:none;border:none;cursor:pointer;padding:3px 0;display:flex;align-items:center;gap:4px}
+.add-btn:hover{color:var(--color-text-primary)}
+.btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:1.5rem}
+.btn{font-family:var(--font-sans);font-size:13px;font-weight:500;padding:8px 20px;border-radius:var(--border-radius-md);cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);transition:background 0.15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn.primary{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.btn.primary:hover{opacity:0.82}
+.room-join{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:2rem 1.25rem;text-align:center;margin-bottom:1rem}
+.room-join h2{font-size:16px;font-weight:500;margin-bottom:0.5rem}
+.room-join p{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.room-code-display{font-size:28px;font-weight:500;letter-spacing:0.18em;color:var(--color-text-primary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 24px;display:inline-block;margin-bottom:1rem;border:0.5px solid var(--color-border-tertiary)}
+.join-row{display:flex;gap:8px;justify-content:center;max-width:320px;margin:0 auto}
+.join-input{font-family:var(--font-sans);font-size:15px;font-weight:500;letter-spacing:0.12em;text-align:center;color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:9px 14px;outline:none;flex:1}
+.join-input:focus{border-color:var(--color-border-primary)}
+.member-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:500;margin:3px}
+.records-grid{display:flex;flex-direction:column;gap:1rem}
+.rec-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.rec-header{display:flex;align-items:center;gap:10px;padding:0.9rem 1.1rem;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.rec-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.rec-meta{flex:1}
+.rec-name{font-size:14px;font-weight:500}
+.rec-book{font-size:12px;color:var(--color-text-secondary)}
+.rec-stars{font-size:14px;color:#E9A800;letter-spacing:-1px}
+.rec-body{padding:1rem 1.1rem}
+.rec-section{margin-bottom:1rem}
+.rec-section-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:5px}
+.rec-text{font-size:13px;color:var(--color-text-primary);line-height:1.65}
+.rec-quote{font-size:13px;color:var(--color-text-secondary);font-style:italic;border-left:2px solid #5DCAA5;padding-left:10px;margin:4px 0;line-height:1.5}
+.rec-q{font-size:13px;color:var(--color-text-primary);padding:3px 0;line-height:1.5}
+.rec-q::before{content:"Q. ";color:#7F77DD;font-weight:500}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--color-text-secondary);font-size:14px}
+.toast{background:var(--color-text-primary);color:var(--color-background-primary);font-size:13px;padding:10px 20px;border-radius:var(--border-radius-lg);text-align:center;margin-top:1rem;display:none}
+.name-row{display:flex;gap:8px;align-items:center;margin-bottom:1rem}
+.name-row input{flex:1}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#5DCAA5;flex-shrink:0}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1rem 0}
+.collapse-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:13px;padding:0;margin-left:auto}
+.hidden{display:none}
+</style>
+
+<div class="app">
+  <div class="header">
+    <h1>독서모임 기입장</h1>
+    <p id="room-status-label">방 코드로 모임원과 기록을 공유해보세요</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('write')">내 기록 쓰기</button>
+    <button class="tab" onclick="switchTab('room')">모임방</button>
+    <button class="tab" onclick="switchTab('view')">다같이 보기</button>
+  </div>
+
+  <div id="tab-write">
+    <div class="section">
+      <div class="sec-title">내 이름</div>
+      <div class="name-row">
+        <div class="status-dot"></div>
+        <input type="text" id="my-name" placeholder="모임에서 부르는 이름" style="font-size:14px">
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-title">책 정보</div>
+      <div class="row2">
+        <div class="field"><label>제목</label><input type="text" id="w-title" placeholder="책 제목"></div>
+        <div class="field"><label>저자</label><input type="text" id="w-author" placeholder="저자명"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>출판사</label><input type="text" id="w-pub" placeholder="출판사"></div>
+        <div class="field"><label>시작일</label><input type="date" id="w-start"></div>
+        <div class="field"><label>완료일</label><input type="date" id="w-end"></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-title">별점</div>
+      <div class="stars" id="stars">
+        <span class="star" data-v="1" onclick="setStar(1)">★</span>
+        <span class="star" data-v="2" onclick="setStar(2)">★</span>
+        <span class="star" data-v="3" onclick="setStar(3)">★</span>
+        <span class="star" data-v="4" onclick="setStar(4)">★</span>
+        <span class="star" data-v="5" onclick="setStar(5)">★</span>
+        <span class="star-label" id="star-label">아직 평가 전</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="sec-title">줄거리 요약</div>
+      <div class="field"><textarea id="w-summary" rows="3" placeholder="책의 주요 내용을 간략히..."></textarea></div>
+    </div>
+    <div class="section">
+      <div class="sec-title">인상 깊은 구절</div>
+      <div id="quotes-list">
+        <div class="quote-wrap"><span class="q-num">1</span><textarea class="quote-ta" rows="2" placeholder="기억에 남는 문장..."></textarea></div>
+      </div>
+      <button class="add-btn" onclick="addQuote()">+ 구절 추가</button>
+    </div>
+    <div class="section">
+      <div class="sec-title">느낀 점 / 감상</div>
+      <div class="field"><textarea id="w-impression" rows="4" placeholder="책을 읽고 느낀 것들을 자유롭게..."></textarea></div>
+    </div>
+    <div class="section">
+      <div class="sec-title">모임 토론 메모</div>
+      <div class="field"><textarea id="w-discussion" rows="3" placeholder="모임에서 나눈 이야기..."></textarea></div>
+    </div>
+    <div class="section">
+      <div class="sec-title">책에 대한 질문</div>
+      <div id="questions-list">
+        <div class="qst-wrap"><span class="qst-icon">Q</span><textarea class="qst-ta" rows="2" placeholder="모임에서 함께 이야기할 질문..."></textarea></div>
+      </div>
+      <button class="add-btn" onclick="addQuestion()">+ 질문 추가</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="clearWrite()">초기화</button>
+      <button class="btn primary" onclick="saveRecord()">모임방에 공유</button>
+    </div>
+    <div class="toast" id="write-toast"></div>
+  </div>
+
+  <div id="tab-room" class="hidden">
+    <div class="room-join">
+      <h2>모임방 만들기 / 참가하기</h2>
+      <p>방 코드를 모임원과 공유하면 서로의 기록을 볼 수 있어요</p>
+      <div id="room-create-area">
+        <button class="btn primary" onclick="createRoom()" style="margin-bottom:1rem">새 모임방 만들기</button>
+        <div class="divider"></div>
+        <p style="font-size:13px;color:var(--color-text-secondary);margin:1rem 0 0.75rem">이미 방 코드가 있다면</p>
+        <div class="join-row">
+          <input class="join-input" id="join-code-input" placeholder="ABCD" maxlength="4">
+          <button class="btn primary" onclick="joinRoom()">참가</button>
+        </div>
+      </div>
+      <div id="room-active-area" class="hidden">
+        <div class="room-code-display" id="room-code-display">----</div>
+        <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">위 코드를 모임원과 공유하세요</p>
+        <div id="members-area" style="margin-bottom:1rem"></div>
+        <button class="btn" onclick="leaveRoom()">방 나가기</button>
+      </div>
+    </div>
+    <div class="toast" id="room-toast"></div>
+  </div>
+
+  <div id="tab-view" class="hidden">
+    <div id="view-content">
+      <div class="empty-state">모임방에 참가하면 모임원의 기록을 볼 수 있어요</div>
+    </div>
+    <div style="text-align:right;margin-top:1rem">
+      <button class="btn" onclick="refreshView()">새로고침</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let starVal=0;
+let currentRoom=null;
+const starLabels=['','별로예요','아쉬워요','보통이에요','좋았어요','최고예요!'];
+const avatarColors=[
+  {bg:'#E6F1FB',text:'#0C447C'},{bg:'#E1F5EE',text:'#085041'},
+  {bg:'#EEEDFE',text:'#3C3489'},{bg:'#FAEEDA',text:'#633806'},
+  {bg:'#FBEAF0',text:'#72243E'}
+];
+
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach((b,i)=>{
+    const tabs=['write','room','view'];
+    b.classList.toggle('active',tabs[i]===t);
+  });
+  document.getElementById('tab-write').classList.toggle('hidden',t!=='write');
+  document.getElementById('tab-room').classList.toggle('hidden',t!=='room');
+  document.getElementById('tab-view').classList.toggle('hidden',t!=='view');
+  if(t==='view') renderView();
+}
+
+function setStar(v){
+  starVal=v;
+  document.querySelectorAll('.star').forEach(s=>s.classList.toggle('on',parseInt(s.dataset.v)<=v));
+  document.getElementById('star-label').textContent=starLabels[v]+' ('+v+'/5)';
+}
+
+function addQuote(){
+  const l=document.getElementById('quotes-list');
+  const n=l.children.length+1;
+  const d=document.createElement('div');
+  d.className='quote-wrap';
+  d.innerHTML=`<span class="q-num">${n}</span><textarea class="quote-ta" rows="2" placeholder="기억에 남는 문장..."></textarea>`;
+  l.appendChild(d);
+}
+
+function addQuestion(){
+  const l=document.getElementById('questions-list');
+  const d=document.createElement('div');
+  d.className='qst-wrap';
+  d.innerHTML=`<span class="qst-icon">Q</span><textarea class="qst-ta" rows="2" placeholder="모임에서 함께 이야기할 질문..."></textarea>`;
+  l.appendChild(d);
+}
+
+function getRecord(){
+  const quotes=[...document.querySelectorAll('.quote-ta')].map(t=>t.value.trim()).filter(Boolean);
+  const questions=[...document.querySelectorAll('.qst-ta')].map(t=>t.value.trim()).filter(Boolean);
+  return {
+    name:document.getElementById('my-name').value.trim(),
+    title:document.getElementById('w-title').value.trim(),
+    author:document.getElementById('w-author').value.trim(),
+    publisher:document.getElementById('w-pub').value.trim(),
+    startDate:document.getElementById('w-start').value,
+    endDate:document.getElementById('w-end').value,
+    star:starVal,
+    summary:document.getElementById('w-summary').value.trim(),
+    quotes,
+    impression:document.getElementById('w-impression').value.trim(),
+    discussion:document.getElementById('w-discussion').value.trim(),
+    questions,
+    savedAt:Date.now()
+  };
+}
+
+async function saveRecord(){
+  if(!currentRoom){showToast('write-toast','먼저 모임방에 참가해주세요');return;}
+  const r=getRecord();
+  if(!r.name){showToast('write-toast','이름을 입력해주세요');return;}
+  if(!r.title){showToast('write-toast','책 제목을 입력해주세요');return;}
+  try{
+    await window.storage.set('room:'+currentRoom+':member:'+r.name, JSON.stringify(r), true);
+    await updateMemberList(r.name);
+    showToast('write-toast','모임방에 공유되었어요!');
+  }catch(e){showToast('write-toast','저장 중 오류가 발생했어요');}
+}
+
+async function updateMemberList(name){
+  try{
+    const key='room:'+currentRoom+':members';
+    let members=[];
+    try{const res=await window.storage.get(key,true);if(res)members=JSON.parse(res.value);}catch(e){}
+    if(!members.includes(name))members.push(name);
+    await window.storage.set(key,JSON.stringify(members),true);
+  }catch(e){}
+}
+
+function genCode(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code='';
+  for(let i=0;i<4;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+
+async function createRoom(){
+  const code=genCode();
+  try{
+    await window.storage.set('room:'+code+':members',JSON.stringify([]),true);
+    currentRoom=code;
+    showRoomActive(code);
+    showToast('room-toast','방이 만들어졌어요! 코드를 모임원과 공유하세요');
+  }catch(e){showToast('room-toast','방 생성 중 오류가 발생했어요');}
+}
+
+async function joinRoom(){
+  const code=document.getElementById('join-code-input').value.trim().toUpperCase();
+  if(code.length!==4){showToast('room-toast','4자리 코드를 입력해주세요');return;}
+  try{
+    await window.storage.get('room:'+code+':members',true);
+    currentRoom=code;
+    showRoomActive(code);
+    showToast('room-toast',code+' 방에 참가했어요!');
+  }catch(e){showToast('room-toast','존재하지 않는 방 코드예요');}
+}
+
+async function showRoomActive(code){
+  document.getElementById('room-create-area').classList.add('hidden');
+  document.getElementById('room-active-area').classList.remove('hidden');
+  document.getElementById('room-code-display').textContent=code;
+  document.getElementById('room-status-label').textContent='방 코드: '+code;
+  await renderMembers();
+}
+
+async function renderMembers(){
+  if(!currentRoom) return;
+  try{
+    const res=await window.storage.get('room:'+currentRoom+':members',true);
+    const members=res?JSON.parse(res.value):[];
+    const area=document.getElementById('members-area');
+    if(members.length===0){area.innerHTML='<p style="font-size:13px;color:var(--color-text-secondary)">아직 기록을 공유한 모임원이 없어요</p>';return;}
+    area.innerHTML='<p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">참가 중인 모임원</p>'+
+      members.map((m,i)=>{
+        const c=avatarColors[i%avatarColors.length];
+        return `<span class="member-badge" style="background:${c.bg};color:${c.text}">${m}</span>`;
+      }).join('');
+  }catch(e){}
+}
+
+function leaveRoom(){
+  currentRoom=null;
+  document.getElementById('room-create-area').classList.remove('hidden');
+  document.getElementById('room-active-area').classList.add('hidden');
+  document.getElementById('room-status-label').textContent='방 코드로 모임원과 기록을 공유해보세요';
+  document.getElementById('join-code-input').value='';
+}
+
+async function renderView(){
+  const area=document.getElementById('view-content');
+  if(!currentRoom){area.innerHTML='<div class="empty-state">모임방에 참가하면 모임원의 기록을 볼 수 있어요</div>';return;}
+  try{
+    const res=await window.storage.get('room:'+currentRoom+':members',true);
+    const members=res?JSON.parse(res.value):[];
+    if(members.length===0){area.innerHTML='<div class="empty-state">아직 공유된 기록이 없어요</div>';return;}
+    const records=[];
+    for(const m of members){
+      try{
+        const r=await window.storage.get('room:'+currentRoom+':member:'+m,true);
+        if(r) records.push(JSON.parse(r.value));
+      }catch(e){}
+    }
+    if(records.length===0){area.innerHTML='<div class="empty-state">아직 공유된 기록이 없어요</div>';return;}
+    records.sort((a,b)=>b.savedAt-a.savedAt);
+    area.innerHTML='<div class="records-grid">'+records.map((r,i)=>renderCard(r,i)).join('')+'</div>';
+    document.querySelectorAll('.rec-header').forEach(h=>{
+      h.addEventListener('click',()=>{
+        const body=h.nextElementSibling;
+        body.classList.toggle('hidden');
+        h.querySelector('.collapse-btn').textContent=body.classList.contains('hidden')?'펼치기':'접기';
+      });
+    });
+  }catch(e){area.innerHTML='<div class="empty-state">불러오는 중 오류가 발생했어요</div>';}
+}
+
+function renderCard(r,i){
+  const c=avatarColors[i%avatarColors.length];
+  const initials=r.name?r.name.slice(0,1):'?';
+  const stars='★'.repeat(r.star)+'☆'.repeat(5-r.star);
+  const dateStr=r.startDate&&r.endDate?r.startDate+' ~ '+r.endDate:r.startDate||r.endDate||'';
+  const quotesHtml=r.quotes&&r.quotes.length?r.quotes.map(q=>`<div class="rec-quote">${esc(q)}</div>`).join(''):'';
+  const qstsHtml=r.questions&&r.questions.length?r.questions.map(q=>`<div class="rec-q">${esc(q)}</div>`).join(''):'';
+  return `<div class="rec-card">
+    <div class="rec-header">
+      <div class="rec-avatar" style="background:${c.bg};color:${c.text}">${esc(initials)}</div>
+      <div class="rec-meta">
+        <div class="rec-name">${esc(r.name)}</div>
+        <div class="rec-book">${esc(r.title)}${r.author?' · '+esc(r.author):''}</div>
+      </div>
+      ${r.star?`<div class="rec-stars">${stars}</div>`:''}
+      <button class="collapse-btn">접기</button>
+    </div>
+    <div class="rec-body">
+      ${dateStr?`<div class="rec-section"><div class="rec-section-label">독서 기간</div><div class="rec-text">${esc(dateStr)}</div></div>`:''}
+      ${r.summary?`<div class="rec-section"><div class="rec-section-label">줄거리 요약</div><div class="rec-text">${esc(r.summary)}</div></div>`:''}
+      ${quotesHtml?`<div class="rec-section"><div class="rec-section-label">인상 깊은 구절</div>${quotesHtml}</div>`:''}
+      ${r.impression?`<div class="rec-section"><div class="rec-section-label">느낀 점</div><div class="rec-text">${esc(r.impression)}</div></div>`:''}
+      ${r.discussion?`<div class="rec-section"><div class="rec-section-label">토론 메모</div><div class="rec-text">${esc(r.discussion)}</div></div>`:''}
+      ${qstsHtml?`<div class="rec-section"><div class="rec-section-label">질문</div>${qstsHtml}</div>`:''}
+    </div>
+  </div>`;
+}
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+async function refreshView(){
+  await renderMembers();
+  await renderView();
+  if(currentRoom) showToast('room-toast','새로고침 완료');
+}
+
+function showToast(id,msg){
+  const t=document.getElementById(id);
+  t.textContent=msg;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2800);
+}
+
+function clearWrite(){
+  if(!confirm('모든 내용을 초기화할까요?')) return;
+  ['w-title','w-author','w-pub','w-start','w-end','w-summary','w-impression','w-discussion'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+  document.getElementById('quotes-list').innerHTML='<div class="quote-wrap"><span class="q-num">1</span><textarea class="quote-ta" rows="2" placeholder="기억에 남는 문장..."></textarea></div>';
+  document.getElementById('questions-list').innerHTML='<div class="qst-wrap"><span class="qst-icon">Q</span><textarea class="qst-ta" rows="2" placeholder="모임에서 함께 이야기할 질문..."></textarea></div>';
+  starVal=0;
+  document.querySelectorAll('.star').forEach(s=>s.classList.remove('on'));
+  document.getElementById('star-label').textContent='아직 평가 전';
+}
+</script>
